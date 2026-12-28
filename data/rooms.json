@@ -1,0 +1,150 @@
+{
+  "rooms": {
+    "NA24AK": {
+      "code": "NA24AK",
+      "name": "我们的小窝",
+      "createdAt": 1798443518276,
+      "members": {
+        "A": {
+          "token": "a764499c0b8cdeb2faab67707e30b5bdda39",
+          "name": "大王",
+          "emoji": "💗",
+          "state": {
+            "mood": "😊",
+            "moodText": "今天还不错",
+            "availability": "chat",
+            "activity": "",
+            "locationText": "",
+            "lat": null,
+            "lng": null,
+            "battery": null,
+            "sleepTime": "",
+            "wakeTime": "",
+            "updatedAt": 1798443518276
+          }
+        },
+        "B": null
+      },
+      "nudge": null,
+      "note": null,
+      "todos": [
+        {
+          "id": "a1a5b9ddf9a5",
+          "text": "111",
+          "category": "待做",
+          "done": false,
+          "by": "大王",
+          "createdAt": 1798443664746
+        }
+      ],
+      "anniversaries": []
+    },
+    "DEMO01": {
+      "code": "DEMO01",
+      "name": "大王和小六子",
+      "createdAt": 1798446889526,
+      "demo": true,
+      "members": {
+        "A": {
+          "token": "af9a5ed402f5075a2bcb3dcc7a9bdb621242",
+          "name": "大王",
+          "emoji": "👑",
+          "state": {
+            "mood": "🥰",
+            "moodText": "刚忙完，有点想你",
+            "availability": "chat",
+            "activity": "在阳台发呆",
+            "locationText": "公司",
+            "lat": 39.9042,
+            "lng": 116.4074,
+            "battery": 28,
+            "sleepTime": "23:30",
+            "wakeTime": "07:30",
+            "sharingLocation": true,
+            "locIntervalSec": 60,
+            "locationUpdatedAt": 1798446889526,
+            "updatedAt": 1798446956343
+          }
+        },
+        "B": {
+          "token": "fb35fb962e631c25b9c66da077c547a2a2dc",
+          "name": "小六子",
+          "emoji": "🐣",
+          "state": {
+            "mood": "😋",
+            "moodText": "在纠结晚上吃什么",
+            "availability": "quiet",
+            "activity": "窝在沙发上刷剧",
+            "locationText": "在家",
+            "lat": 39.9142,
+            "lng": 116.4174,
+            "battery": 42,
+            "sleepTime": "00:00",
+            "wakeTime": "08:00",
+            "sharingLocation": true,
+            "locIntervalSec": 60,
+            "locationUpdatedAt": 1798446889526,
+            "updatedAt": 1798446889526
+          }
+        }
+      },
+      "nudge": null,
+      "note": {
+        "from": "B",
+        "fromName": "小六子",
+        "text": "晚上要不要一起点个番茄牛腩呀～",
+        "at": 1798446889526
+      },
+      "todos": [
+        {
+          "id": "e018937bf19d",
+          "text": "番茄牛腩 + 两份米饭",
+          "category": "点餐",
+          "done": false,
+          "by": "小六子",
+          "createdAt": 1798446889526
+        },
+        {
+          "id": "1debb573b6cf",
+          "text": "少糖去冰的奶茶",
+          "category": "点餐",
+          "done": false,
+          "by": "大王",
+          "createdAt": 1798446889526
+        },
+        {
+          "id": "345569174c7b",
+          "text": "周末一起看电影",
+          "category": "待做",
+          "done": false,
+          "by": "大王",
+          "createdAt": 1798446889526
+        },
+        {
+          "id": "0b55fc72e17e",
+          "text": "给家里打个电话",
+          "category": "待做",
+          "done": true,
+          "by": "小六子",
+          "createdAt": 1798446889526
+        }
+      ],
+      "anniversaries": [
+        {
+          "id": "c3370ac860cd",
+          "title": "在一起纪念日",
+          "date": "2024-05-20",
+          "by": "大王",
+          "createdAt": 1798446889526
+        },
+        {
+          "id": "fdab3865b367",
+          "title": "第一次一起旅行",
+          "date": "2024-10-01",
+          "by": "小六子",
+          "createdAt": 1798446889526
+        }
+      ]
+    }
+  }
+}

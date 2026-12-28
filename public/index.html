@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#fff4f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>两个人 · 一个频道</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="phone" id="app">
+    <!-- ============ Onboarding ============ -->
+    <section class="view onboard" id="view-onboard">
+      <div class="onboard-hero">
+        <div class="hero-hearts"><span>💗</span><span class="small">✨</span></div>
+        <h1>两个人<br/>一个频道</h1>
+        <p>不用问「在干嘛」，<br/>知道彼此过得好，就够了。</p>
+      </div>
+
+      <div class="onboard-card">
+        <label class="field-label">怎么称呼你</label>
+        <input id="ob-name" class="input" type="text" maxlength="12" placeholder="比如：大王 / 小六子" />
+
+        <label class="field-label">选个小头像</label>
+        <div class="emoji-row" id="ob-emoji-row"></div>
+
+        <div class="onboard-actions">
+          <button class="btn btn-demo" id="btn-demo">✨ 先模拟两个人体验</button>
+          <button class="btn btn-primary" id="btn-create">创建我们的空间</button>
+          <div class="divider"><span>或者</span></div>
+          <button class="btn btn-soft" id="btn-join-toggle">用配对码加入 TA</button>
+        </div>
+
+        <div class="join-box hidden" id="join-box">
+          <div class="join-label">输入 TA 发来的 6 位配对码</div>
+          <div class="join-input-row">
+            <input id="ob-code" class="input code-input" type="text" maxlength="6" placeholder="ABC123" />
+            <button class="btn btn-mini" id="btn-check-code">查看</button>
+          </div>
+          <div class="join-hint" id="join-hint"></div>
+          <button class="btn btn-primary full" id="btn-join-confirm">加入这个空间</button>
+        </div>
+      </div>
+      <div class="onboard-foot">🔒 只有拿到配对码的两个人能进入</div>
+    </section>
+
+    <!-- ============ Main ============ -->
+    <section class="view main hidden" id="view-main">
+      <header class="header">
+        <div class="header-left">
+          <div class="space-name" id="space-name">我们的小窝</div>
+          <div class="code-chip" id="code-chip" title="点击复制配对码">
+            <span class="code-dot"></span>
+            <span id="code-text">------</span>
+            <span class="copy-icon">⧉</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="btn-more" title="更多">⋯</button>
+      </header>
+
+      <div class="demo-bar hidden" id="demo-bar">
+        <span class="demo-tag">🎬 模拟双人 · 当前视角</span>
+        <div class="demo-switch">
+          <button class="demo-slot active" data-slot="A" id="demo-slot-a">👑 大王</button>
+          <button class="demo-slot" data-slot="B" id="demo-slot-b">🐣 小六子</button>
+        </div>
+        <div class="demo-tip">切换视角，看另一半的实时反应</div>
+      </div>
+
+      <div class="pages">
+        <!-- TA page -->
+        <div class="page" id="page-ta">
+          <div class="waiting-card hidden" id="waiting-card">
+            <div class="waiting-emoji">🫶</div>
+            <h3>等 TA 加入</h3>
+            <p>把这个配对码发给 TA，两个人就能连上啦</p>
+            <div class="big-code" id="big-code">------</div>
+            <button class="btn btn-primary" id="btn-share">复制并分享配对码</button>
+          </div>
+
+          <div id="ta-content">
+            <div class="section-title">TA 此刻 <span class="updated" id="ta-updated"></span></div>
+            <div class="card partner-card" id="partner-card">
+              <div class="partner-top">
+                <div class="avatar-lg" id="ta-avatar">🐣</div>
+                <div class="partner-meta">
+                  <div class="partner-name" id="ta-name">TA</div>
+                  <div class="online-line"><span class="status-dot" id="ta-dot"></span><span id="ta-online-text">离线</span></div>
+                </div>
+                <div class="avail-pill" id="ta-avail">想聊</div>
+              </div>
+
+              <div class="mood-block">
+                <span class="mood-emoji" id="ta-mood">😊</span>
+                <div>
+                  <div class="mood-text" id="ta-mood-text">今天还不错</div>
+                  <div class="activity-text" id="ta-activity"></div>
+                </div>
+              </div>
+
+              <div class="info-grid">
+                <div class="info-cell">
+                  <span class="info-ico">📍</span>
+                  <div>
+                    <div class="info-k">位置与距离 <span class="share-badge hidden" id="ta-sharing-badge">实时共享中</span></div>
+                    <div class="info-v" id="ta-location">未分享</div>
+                  </div>
+                </div>
+                <div class="info-cell">
+                  <span class="info-ico">🔋</span>
+                  <div>
+                    <div class="info-k">手机电量</div>
+                    <div class="info-v" id="ta-battery">未分享</div>
+                  </div>
+                </div>
+                <div class="info-cell">
+                  <span class="info-ico">🌙</span>
+                  <div>
+                    <div class="info-k">作息</div>
+                    <div class="info-v" id="ta-sleep">未设置</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-card hidden" id="note-card">
+              <span class="note-ico">💌</span>
+              <div>
+                <div class="note-from" id="note-from">TA 留给你的一句话</div>
+                <div class="note-text" id="note-text"></div>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="action-btn" id="btn-nudge"><span>👆</span><b>戳一戳</b></button>
+              <button class="action-btn" id="btn-note"><span>💌</span><b>留一句话</b></button>
+              <button class="action-btn" id="btn-edit-quick"><span>✏️</span><b>改我状态</b></button>
+            </div>
+
+            <div class="me-strip" id="me-strip">
+              <div class="me-strip-avatar" id="me-avatar">💗</div>
+              <div class="me-strip-body">
+                <div class="me-strip-label">我此刻</div>
+                <div class="me-strip-val" id="me-strip-val">还没设置状态</div>
+              </div>
+              <button class="me-strip-btn" id="btn-strip-edit">更新</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nest page -->
+        <div class="page hidden" id="page-nest">
+          <div class="section-title">我们的小窝</div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>📝 一起的小清单</h3>
+              <span class="card-sub" id="todo-count"></span>
+            </div>
+            <div class="tabs" id="todo-tabs">
+              <button class="tab active" data-cat="全部">全部</button>
+              <button class="tab" data-cat="点餐">🍚 点餐</button>
+              <button class="tab" data-cat="待做">✅ 待做</button>
+            </div>
+            <div class="todo-add">
+              <input id="todo-input" class="input" type="text" maxlength="50" placeholder="想吃什么 / 要一起做的事…" />
+              <select id="todo-cat" class="select-mini">
+                <option value="待做">待做</option>
+                <option value="点餐">点餐</option>
+              </select>
+              <button class="btn btn-mini" id="btn-todo-add">加</button>
+            </div>
+            <ul class="todo-list" id="todo-list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>💗 重要纪念日</h3>
+              <span class="card-sub">一起数着日子</span>
+            </div>
+            <div class="anniv-add">
+              <input id="anniv-title" class="input" type="text" maxlength="20" placeholder="纪念日名称" />
+              <input id="anniv-date" class="input" type="date" />
+              <button class="btn btn-mini" id="btn-anniv-add">加</button>
+            </div>
+            <ul class="anniv-list" id="anniv-list"></ul>
+          </div>
+        </div>
+
+        <!-- Me page -->
+        <div class="page hidden" id="page-me">
+          <div class="section-title">我的状态</div>
+          <div class="card profile-card">
+            <div class="avatar-lg" id="me-page-avatar">💗</div>
+            <div class="profile-name" id="me-page-name">我</div>
+            <div class="profile-sub">状态会实时同步给 TA</div>
+            <button class="btn btn-primary full" id="btn-open-editor">编辑我的状态</button>
+          </div>
+          <div class="card settings-card">
+            <div class="card-head"><h3>⚙️ 空间设置</h3></div>
+            <div class="setting-row" id="btn-rename">
+              <span>修改空间名称</span><span class="arrow">›</span>
+            </div>
+            <div class="setting-row" id="btn-share-2">
+              <span>分享配对码给 TA</span><span class="arrow">›</span>
+            </div>
+            <div class="setting-row danger" id="btn-leave">
+              <span>退出 / 重新配对</span><span class="arrow">›</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tabbar">
+        <button class="tabbar-item active" data-page="ta"><span>💗</span><b>TA</b></button>
+        <button class="tabbar-item" data-page="nest"><span>🏠</span><b>小窝</b></button>
+        <button class="tabbar-item" data-page="me"><span>😊</span><b>我</b></button>
+      </nav>
+    </section>
+
+    <!-- ============ Status editor sheet ============ -->
+    <div class="sheet-mask hidden" id="editor-mask">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>更新我的状态</h3>
+          <button class="close-btn" id="btn-close-editor">✕</button>
+        </div>
+
+        <label class="field-label">今天的心情</label>
+        <div class="emoji-row compact" id="ed-mood-row"></div>
+        <input id="ed-mood-text" class="input" type="text" maxlength="30" placeholder="用一句话说说心情" />
+
+        <label class="field-label">方便被打扰吗</label>
+        <div class="pill-row" id="ed-avail-row"></div>
+
+        <label class="field-label">此刻在做什么</label>
+        <input id="ed-activity" class="input" type="text" maxlength="40" placeholder="比如：正在开会 / 在通勤" />
+        <div class="chips" id="ed-activity-chips"></div>
+
+        <label class="field-label">位置与距离</label>
+        <div class="inline-row">
+          <input id="ed-location" class="input" type="text" maxlength="40" placeholder="比如：在家 / 公司" />
+          <button class="btn btn-mini" id="btn-geo">📍 定位</button>
+        </div>
+        <div class="field-hint" id="geo-hint">点「定位」会用 GPS 算出你们之间的距离</div>
+
+        <div class="auto-loc-box">
+          <div class="auto-loc-row">
+            <div>
+              <div class="auto-loc-title">自动持续共享位置</div>
+              <div class="auto-loc-sub" id="auto-loc-sub">开启后定时自动更新，不用手动点</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="ed-sharing" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="auto-loc-freq hidden" id="auto-loc-freq">
+            <span>更新频率</span>
+            <select id="ed-loc-interval" class="select-mini">
+              <option value="30">30 秒</option>
+              <option value="60" selected>1 分钟</option>
+              <option value="120">2 分钟</option>
+              <option value="300">5 分钟</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-label">手机电量</label>
+        <div class="inline-row">
+          <input id="ed-battery" class="range" type="range" min="0" max="100" value="80" />
+          <span class="battery-val" id="ed-battery-val">80%</span>
+          <button class="btn btn-mini" id="btn-battery-auto">自动</button>
+        </div>
+
+        <label class="field-label">作息时间</label>
+        <div class="inline-row">
+          <span class="mini-label">睡</span><input id="ed-sleep" class="input time-input" type="time" />
+          <span class="mini-label">起</span><input id="ed-wake" class="input time-input" type="time" />
+        </div>
+
+        <button class="btn btn-primary full save-btn" id="btn-save-state">同步给 TA</button>
+      </div>
+    </div>
+
+    <!-- ============ Note sheet ============ -->
+    <div class="sheet-mask hidden" id="note-mask">
+      <div class="sheet small-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head"><h3>给 TA 留一句话</h3><button class="close-btn" id="btn-close-note">✕</button></div>
+        <textarea id="note-input" class="textarea" maxlength="200" placeholder="想对 TA 说点什么…"></textarea>
+        <button class="btn btn-primary full save-btn" id="btn-send-note">发送给 TA</button>
+      </div>
+    </div>
+
+    <!-- ============ Rename sheet ============ -->
+    <div class="sheet-mask hidden" id="rename-mask">
+      <div class="sheet small-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head"><h3>空间名称</h3><button class="close-btn" id="btn-close-rename">✕</button></div>
+        <input id="rename-input" class="input" type="text" maxlength="30" placeholder="给我们的小窝起个名字" />
+        <button class="btn btn-primary full save-btn" id="btn-save-rename">保存</button>
+      </div>
+    </div>
+
+    <!-- toast & nudge overlay -->
+    <div class="toast hidden" id="toast"></div>
+    <div class="nudge-overlay hidden" id="nudge-overlay">
+      <div class="nudge-box">
+        <div class="nudge-emoji">👆</div>
+        <div class="nudge-title" id="nudge-title">有人戳了戳你</div>
+        <div class="nudge-sub">快去看看 TA 的状态吧 💗</div>
+        <button class="btn btn-primary" id="btn-nudge-ok">好～</button>
+      </div>
+    </div>
+  </div>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

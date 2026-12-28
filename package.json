@@ -1,0 +1,12 @@
+{
+  "name": "couple-status",
+  "version": "1.0.0",
+  "description": "情侣状态同步 App - 真实双人实时同步 + 原生后台定位",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

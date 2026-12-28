@@ -1,0 +1,22 @@
+{
+  "appId": "com.couplechannel.app",
+  "appName": "两个人一个频道",
+  "webDir": "public",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true
+  },
+  "ios": {
+    "contentInset": "always"
+  },
+  "plugins": {
+    "BackgroundLocation": {
+      "serverUrl": ""
+    }
+  }
+}
